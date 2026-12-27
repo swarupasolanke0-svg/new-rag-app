@@ -13,4 +13,4 @@ services:
       - key: OPENROUTER_API_KEY
         sync: false          # you enter this in the Render dashboard
       - key: CORS_ORIGINS
-        value: https://YOUR-GITHUB-USERNAME.github.io
+        value: https://swarupasolanke0.github.io
