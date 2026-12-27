@@ -5,5 +5,5 @@ import { isDevMode } from '@angular/core';
 // Replace with your backend URL, e.g. https://new-rag-backend.onrender.com/api
 // const PROD_API = 'https://YOUR-BACKEND-URL/api';
 
-const PROD_API = 'https://new-rag-backend.onrender.com/api/';
+const PROD_API = 'https://new-rag-backend.onrender.com/api';
 export const API = isDevMode() ? '/api' : PROD_API;
