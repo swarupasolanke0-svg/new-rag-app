@@ -27,7 +27,7 @@ jobs:
           node-version: 22
       - run: npm install
       # base-href must be /<repo-name>/ for project pages
-      - run: npx ng build --configuration production --base-href "/${{ new-rag-app }}/"
+      - run: npx ng build --configuration production --base-href "/new-rag-app/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist/rag-frontend/browser
