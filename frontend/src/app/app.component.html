@@ -1,0 +1,61 @@
+<div class="layout">
+  <aside class="side">
+    <h2>Documents</h2>
+
+    <label class="drop" [class.drag]="dragging"
+           (dragover)="$event.preventDefault(); dragging = true" (dragleave)="dragging = false"
+           (drop)="onDrop($event)">
+      <input type="file" multiple hidden (change)="onPick($event)"
+             accept=".pdf,.docx,.txt,.md,.csv,.json,.log" />
+      @if (uploading) { <span>Uploading &amp; indexing…</span> }
+      @else { <span><b>Click or drop files</b><br><small>PDF, DOCX, TXT, MD, CSV</small></span> }
+    </label>
+
+    <div class="hint">
+      @if (docs.length) { {{ selected.size ? selected.size + ' selected' : 'Searching all documents' }} }
+    </div>
+
+    <div class="docs">
+      @for (d of docs; track d.id) {
+        <div class="doc" [class.on]="selected.has(d.id)" (click)="toggle(d.id)">
+          <div class="name" [title]="d.name">{{ d.name }}</div>
+          <small>{{ d.chunks }} chunks</small>
+          <button class="x" title="Remove" (click)="$event.stopPropagation(); remove(d)">✕</button>
+        </div>
+      }
+      @if (!docs.length) { <p class="muted">No documents yet.</p> }
+    </div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <span>New Rag app</span>
+      <button (click)="clearChat()" [disabled]="!turns.length">Clear chat</button>
+    </header>
+
+    <div class="messages" #scroll>
+      @if (!turns.length) { <p class="empty">Upload a document, then ask a question about it.</p> }
+      @for (t of turns; track $index) {
+        <div class="turn" [class.user]="t.role === 'user'">
+          <div class="bubble">{{ t.content }}@if (busy && $last && !t.content) {<span>…</span>}</div>
+          @if (t.sources?.length) {
+            <details class="sources">
+              <summary>{{ t.sources!.length }} sources</summary>
+              @for (s of t.sources; track s.n) {
+                <div class="src"><b>[{{ s.n }}] {{ s.doc }}{{ s.page ? ' · p.' + s.page : '' }}</b>
+                  <p>{{ s.text }}</p></div>
+              }
+            </details>
+          }
+        </div>
+      }
+      @if (error) { <div class="error">{{ error }}</div> }
+    </div>
+
+    <form class="composer" (ngSubmit)="send()">
+      <input name="q" [(ngModel)]="question" [disabled]="busy || !docs.length"
+             [placeholder]="docs.length ? 'Ask a question…' : 'Upload a document first'" autocomplete="off" />
+      <button type="submit" [disabled]="busy || !question.trim() || !docs.length">Ask</button>
+    </form>
+  </main>
+</div>
